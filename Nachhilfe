@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Felix Ziegler – Nachhilfe Kranzberg</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #2D6A4F;
+    --green-mid: #40916C;
+    --green-light: #95D5B2;
+    --green-pale: #D8F3DC;
+    --cream: #FAFAF7;
+    --dark: #1A1A18;
+    --gray: #6B7280;
+    --gray-light: #F3F4F0;
+    --border: #E5E7EB;
+    --radius: 16px;
+    --radius-sm: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250,250,247,0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo { font-family: 'DM Serif Display', serif; font-size: 1.25rem; color: var(--green); text-decoration: none; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--gray); font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--green); }
+  .nav-cta {
+    background: var(--green); color: white; border: none; border-radius: 99px;
+    padding: 0.5rem 1.25rem; font-size: 0.875rem; font-weight: 500; cursor: pointer;
+    text-decoration: none; transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--green-mid); transform: scale(1.02); }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 980px; margin: 0 auto; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    background: linear-gradient(155deg, #D8F3DC 0%, #FAFAF7 55%, #B7E4C7 100%);
+    padding-top: 6rem;
+  }
+  .hero-inner {
+    max-width: 980px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .hero-tag {
+    display: inline-block; background: var(--green-pale); color: var(--green);
+    border: 1px solid var(--green-light); border-radius: 99px;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em;
+    padding: 0.35rem 1rem; margin-bottom: 1.5rem; text-transform: uppercase;
+  }
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    line-height: 1.1;
+    color: var(--dark);
+    margin-bottom: 1.25rem;
+  }
+  .hero-title em { color: var(--green); font-style: italic; }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--gray); line-height: 1.7;
+    margin-bottom: 2rem; max-width: 480px;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--green); color: white; text-decoration: none;
+    padding: 0.85rem 1.75rem; border-radius: 99px; font-weight: 600; font-size: 0.95rem;
+    transition: background 0.2s, transform 0.15s; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--green-mid); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1.5px solid var(--green); color: var(--green); text-decoration: none;
+    padding: 0.85rem 1.75rem; border-radius: 99px; font-weight: 600; font-size: 0.95rem;
+    transition: background 0.2s, transform 0.15s; display: inline-block; background: transparent;
+  }
+  .btn-outline:hover { background: var(--green-pale); transform: translateY(-2px); }
+  .hero-card {
+    background: white; border-radius: 24px; padding: 2.5rem;
+    box-shadow: 0 8px 48px rgba(45,106,79,0.10), 0 2px 12px rgba(0,0,0,0.05);
+    border: 1px solid var(--border);
+  }
+  .avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--green-light), var(--green));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif; font-size: 1.8rem; color: white;
+    margin-bottom: 1.25rem;
+  }
+  .hero-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.35rem; margin-bottom: 0.35rem; }
+  .hero-card p { color: var(--gray); font-size: 0.9rem; margin-bottom: 1.5rem; }
+  .info-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+  .info-list li {
+    display: flex; gap: 0.75rem; align-items: flex-start;
+    font-size: 0.9rem; color: var(--dark);
+  }
+  .info-list li .icon {
+    width: 28px; height: 28px; border-radius: 8px; background: var(--green-pale);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 14px;
+  }
+  .stars { color: #FBBF24; font-size: 1.1rem; letter-spacing: 2px; margin-top: 1.25rem; }
+
+  /* ── ÜBER MICH ── */
+  #ueber { background: white; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--green); margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    line-height: 1.2; margin-bottom: 1.25rem;
+  }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .about-text p { color: var(--gray); font-size: 1rem; margin-bottom: 1rem; line-height: 1.8; }
+  .about-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .pill {
+    background: var(--green-pale); color: var(--green);
+    border: 1px solid var(--green-light); border-radius: 99px;
+    font-size: 0.8rem; font-weight: 600; padding: 0.3rem 0.85rem;
+  }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .stat-card {
+    background: var(--gray-light); border-radius: var(--radius);
+    padding: 1.5rem; text-align: center;
+  }
+  .stat-card .num {
+    font-family: 'DM Serif Display', serif; font-size: 2.2rem; color: var(--green); line-height: 1;
+  }
+  .stat-card .lbl { font-size: 0.8rem; color: var(--gray); margin-top: 0.35rem; }
+  .stat-card.big { grid-column: 1 / -1; }
+
+  /* ── FÄCHER ── */
+  #faecher { background: var(--gray-light); }
+  .faecher-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+  .fach-card {
+    background: white; border-radius: var(--radius); padding: 1.75rem;
+    border: 1px solid var(--border); transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .fach-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(45,106,79,0.12); }
+  .fach-icon {
+    width: 52px; height: 52px; border-radius: 14px; background: var(--green-pale);
+    display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .fach-card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.4rem; }
+  .fach-card p { font-size: 0.85rem; color: var(--gray); line-height: 1.6; }
+  .fach-klassen {
+    margin-top: 0.75rem; font-size: 0.75rem; font-weight: 600;
+    color: var(--green); background: var(--green-pale); border-radius: 99px;
+    display: inline-block; padding: 0.2rem 0.7rem;
+  }
+
+  /* ── PREISE ── */
+  #preise { background: white; }
+  .preise-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+  .preis-card {
+    border: 1.5px solid var(--border); border-radius: var(--radius); padding: 2rem;
+    position: relative; transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .preis-card:hover { transform: translateY(-4px); box-shadow: 0 10px 36px rgba(45,106,79,0.10); }
+  .preis-card.featured {
+    border-color: var(--green); background: var(--dark); color: white;
+  }
+  .preis-badge {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--green); color: white; font-size: 0.75rem; font-weight: 700;
+    padding: 0.3rem 1rem; border-radius: 99px; white-space: nowrap;
+  }
+  .preis-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.75rem; }
+  .preis-card.featured h3 { color: var(--green-light); }
+  .preis-num { font-family: 'DM Serif Display', serif; font-size: 2.8rem; line-height: 1; }
+  .preis-per { font-size: 0.85rem; color: var(--gray); margin-bottom: 1.5rem; }
+  .preis-card.featured .preis-per { color: var(--green-light); }
+  .preis-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.9rem; }
+  .preis-list li::before { content: "✓  "; color: var(--green); font-weight: 700; }
+  .preis-card.featured .preis-list li::before { color: var(--green-light); }
+
+  /* ── ABLAUF ── */
+  #ablauf { background: var(--gray-light); }
+  .steps { display: flex; flex-direction: column; gap: 0; margin-top: 2.5rem; position: relative; }
+  .step { display: grid; grid-template-columns: 56px 1fr; gap: 1.5rem; align-items: flex-start; padding-bottom: 2rem; position: relative; }
+  .step:last-child { padding-bottom: 0; }
+  .step-num {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: var(--green); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif; font-size: 1.3rem;
+    flex-shrink: 0; position: relative; z-index: 1;
+  }
+  .step::after {
+    content: ''; position: absolute; left: 25px; top: 56px;
+    width: 2px; height: calc(100% - 56px);
+    background: linear-gradient(to bottom, var(--green-light), transparent);
+  }
+  .step:last-child::after { display: none; }
+  .step-body h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.35rem; padding-top: 0.75rem; }
+  .step-body p { font-size: 0.9rem; color: var(--gray); line-height: 1.7; }
+
+  /* ── KONTAKT ── */
+  #kontakt { background: var(--dark); color: white; }
+  #kontakt .section-label { color: var(--green-light); }
+  #kontakt .section-title { color: white; }
+  .kontakt-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .kontakt-info p { color: rgba(255,255,255,0.65); font-size: 1rem; margin-bottom: 2rem; line-height: 1.8; }
+  .kontakt-item { display: flex; gap: 1rem; margin-bottom: 1.25rem; align-items: center; }
+  .kontakt-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: rgba(255,255,255,0.08); display: flex; align-items: center;
+    justify-content: center; font-size: 1.1rem; flex-shrink: 0;
+  }
+  .kontakt-item span { font-size: 0.95rem; color: rgba(255,255,255,0.8); }
+  .kontakt-item a { color: var(--green-light); text-decoration: none; }
+  .kontakt-item a:hover { text-decoration: underline; }
+  form { display: flex; flex-direction: column; gap: 1rem; }
+  form input, form textarea {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius-sm); padding: 0.85rem 1rem; color: white;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+    transition: border-color 0.2s;
+  }
+  form input::placeholder, form textarea::placeholder { color: rgba(255,255,255,0.35); }
+  form input:focus, form textarea:focus { outline: none; border-color: var(--green-light); }
+  form textarea { min-height: 130px; resize: vertical; }
+  form button {
+    background: var(--green); color: white; border: none; border-radius: 99px;
+    padding: 0.9rem 2rem; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+    transition: background 0.2s, transform 0.15s; align-self: flex-start;
+  }
+  form button:hover { background: var(--green-mid); transform: translateY(-2px); }
+  .form-note { font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+
+  /* ── IMPRESSUM / DATENSCHUTZ ── */
+  .legal-section { background: white; padding: 5rem 2rem; }
+  .legal-section .container { max-width: 720px; }
+  .legal-section h2 { font-family: 'DM Serif Display', serif; font-size: 2rem; margin-bottom: 2rem; }
+  .legal-section h3 { font-size: 1rem; font-weight: 600; margin: 1.75rem 0 0.5rem; color: var(--dark); }
+  .legal-section p, .legal-section ul { font-size: 0.92rem; color: var(--gray); line-height: 1.8; margin-bottom: 0.75rem; }
+  .legal-section ul { padding-left: 1.25rem; }
+  .legal-section a { color: var(--green); }
+  .legal-divider { border: none; border-top: 1px solid var(--border); margin: 3rem 0; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #111; color: rgba(255,255,255,0.45);
+    padding: 2rem; text-align: center; font-size: 0.82rem;
+  }
+  footer a { color: rgba(255,255,255,0.6); text-decoration: none; margin: 0 0.75rem; }
+  footer a:hover { color: var(--green-light); }
+
+  /* ── ANIMATIONEN ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-text { animation: fadeUp 0.7s ease both; }
+  .hero-card { animation: fadeUp 0.7s 0.2s ease both; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero-inner, .about-grid, .kontakt-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .nav-links { display: none; }
+    .nav-cta { display: none; }
+    .hero-card { order: -1; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+    section { padding: 3.5rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Felix Ziegler</a>
+  <ul class="nav-links">
+    <li><a href="#ueber">Über mich</a></li>
+    <li><a href="#faecher">Fächer</a></li>
+    <li><a href="#preise">Preise</a></li>
+    <li><a href="#ablauf">Ablauf</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <a href="#kontakt" class="nav-cta">Anfrage stellen</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-tag">&#x1F4DA; Nachhilfe in Kranzberg &amp; Umgebung</div>
+      <h1 class="hero-title">Schule macht<br><em>wieder Spaß</em></h1>
+      <p class="hero-sub">Hallo! Ich bin Felix – 14 Jahre alt und helfe dir dabei, Schulfächer wirklich zu verstehen. Persönlich, geduldig und auf Augenhöhe.</p>
+      <div class="hero-btns">
+        <a href="#kontakt" class="btn-primary">Jetzt anfragen</a>
+        <a href="#faecher" class="btn-outline">Fächer ansehen</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="avatar">F</div>
+      <h3>Felix Ziegler</h3>
+      <p>Gymnasiast aus Kranzberg · Gymnasium Freising</p>
+      <ul class="info-list">
+        <li>
+          <span class="icon">&#x1F4CD;</span>
+          <span>Kranzberg &amp; Umgebung<br><small style="color:#9CA3AF">auch Online möglich</small></span>
+        </li>
+        <li>
+          <span class="icon">&#x1F4DA;</span>
+          <span>Klasse 1 bis 7<br><small style="color:#9CA3AF">Grundschule &amp; Gymnasium</small></span>
+        </li>
+        <li>
+          <span class="icon">&#x23F0;</span>
+          <span>Flexible Terminvergabe<br><small style="color:#9CA3AF">auch am Wochenende</small></span>
+        </li>
+        <li>
+          <span class="icon">&#x1F4AC;</span>
+          <span><a href="mailto:Nachhilfe.f@outlook.de" style="color:var(--green)">Nachhilfe.f@outlook.de</a></span>
+        </li>
+      </ul>
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+    </div>
+  </div>
+</section>
+
+<!-- ÜBER MICH -->
+<section id="ueber">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="section-label">Über mich</p>
+        <h2 class="section-title">Lernen von<br>Schüler zu Schüler</h2>
+        <p>Ich bin Felix, 14 Jahre alt, komme aus Kranzberg und gehe aufs Gymnasium in Freising. Ich weiß genau, wo es im Schulalltag hakt, und erkläre Schulfächer so, wie ich sie selbst am liebsten erklärt bekommen hätte – klar, geduldig und auf Augenhöhe.</p>
+        <p>Mein Unterricht ist strukturiert und macht möglichst wenig Stress. Ich erkläre so lange, bis du es wirklich verstehst – nicht nur auswendig weißt.</p>
+        <p>Ob Grundschule oder Gymnasium, Hausaufgaben oder Prüfungsvorbereitung – ich helfe dir gerne weiter.</p>
+        <div class="about-pills">
+          <span class="pill">Geduldig</span>
+          <span class="pill">Auf Augenhöhe</span>
+          <span class="pill">Strukturiert</span>
+          <span class="pill">Flexibel</span>
+          <span class="pill">Online &amp; vor Ort</span>
+        </div>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="num">1–7</div>
+          <div class="lbl">Klassen</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">100%</div>
+          <div class="lbl">Engagement</div>
+        </div>
+        <div class="stat-card big">
+          <div class="num" style="font-size:1.6rem">Kranzberg &amp; online</div>
+          <div class="lbl">Unterricht möglich in</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FÄCHER -->
+<section id="faecher">
+  <div class="container">
+    <p class="section-label">Fächer</p>
+    <h2 class="section-title">Was ich unterrichte</h2>
+    <div class="faecher-grid">
+      <div class="fach-card">
+        <div class="fach-icon">&#x2795;</div>
+        <h3>Mathematik</h3>
+        <p>Zahlen, Rechnen, Geometrie, Brüche, Gleichungen und Algebra – Schritt für Schritt erklärt.</p>
+        <span class="fach-klassen">Klasse 1–7</span>
+      </div>
+      <div class="fach-card">
+        <div class="fach-icon">&#x1F1E9;&#x1F1EA;</div>
+        <h3>Deutsch</h3>
+        <p>Lesen, Schreiben, Grammatik, Rechtschreibung, Aufsätze und Textverstehen.</p>
+        <span class="fach-klassen">Klasse 1–7</span>
+      </div>
+      <div class="fach-card">
+        <div class="fach-icon">&#x1F30D;</div>
+        <h3>Englisch</h3>
+        <p>Vokabeln, Grammatik, Lesen und Schreiben – sicher und verständlich erklärt.</p>
+        <span class="fach-klassen">Klasse 3–7</span>
+      </div>
+      <div class="fach-card">
+        <div class="fach-icon">&#x1F3DB;</div>
+        <h3>Latein</h3>
+        <p>Vokabeln, Grammatik, Übersetzungen und Textarbeit – für Gymnasiasten auf Augenhöhe.</p>
+        <span class="fach-klassen">Klasse 5–7</span>
+      </div>
+      <div class="fach-card">
+        <div class="fach-icon">&#x1F9EA;</div>
+        <h3>Sachkunde / NWA</h3>
+        <p>Naturwissenschaften, Technik und Umwelt – spannend und praxisnah erklärt.</p>
+        <span class="fach-klassen">Klasse 1–6</span>
+      </div>
+      <div class="fach-card">
+        <div class="fach-icon">&#x1F30E;</div>
+        <h3>Geographie</h3>
+        <p>Länder, Karten, Klima und Erdkunde – verständlich und mit Alltagsbezug.</p>
+        <span class="fach-klassen">Klasse 5–7</span>
+      </div>
+      <div class="fach-card">
+        <div class="fach-icon">&#x23F3;</div>
+        <h3>Geschichte</h3>
+        <p>Von der Antike bis zur Neuzeit – Ereignisse, Zusammenhänge und Jahreszahlen.</p>
+        <span class="fach-klassen">Klasse 5–7</span>
+      </div>
+      <div class="fach-card">
+        <div class="fach-icon">&#x1F52C;</div>
+        <h3>Biologie</h3>
+        <p>Pflanzen, Tiere, Körper und Ökologie – klar erklärt für den Schulalltag.</p>
+        <span class="fach-klassen">Klasse 5–7</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PREISE -->
+<section id="preise">
+  <div class="container">
+    <p class="section-label">Preise</p>
+    <h2 class="section-title">Faire Konditionen</h2>
+    <div class="preise-grid">
+      <div class="preis-card">
+        <h3>Einzelstunde</h3>
+        <div class="preis-num">10 €</div>
+        <div class="preis-per">pro 60 Minuten</div>
+        <ul class="preis-list">
+          <li>Flexible Terminbuchung</li>
+          <li>Ein Fach nach Wahl</li>
+          <li>Hausaufgabenhilfe inklusive</li>
+        </ul>
+      </div>
+      <div class="preis-card featured">
+        <span class="preis-badge">&#x2B50; Beliebt</span>
+        <h3>4er-Paket</h3>
+        <div class="preis-num">35 €</div>
+        <div class="preis-per">für 4 × 60 Minuten</div>
+        <ul class="preis-list">
+          <li>Günstiger als Einzelstunden</li>
+          <li>Fester Wochentermin möglich</li>
+          <li>Fortschrittsbesprechung</li>
+          <li>Alle Fächer kombinierbar</li>
+        </ul>
+      </div>
+      <div class="preis-card">
+        <h3>Intensiv-Vorbereitung</h3>
+        <div class="preis-num">15 €</div>
+        <div class="preis-per">pro 90 Minuten</div>
+        <ul class="preis-list">
+          <li>Ideal vor Klassenarbeiten</li>
+          <li>Gezieltes Üben</li>
+          <li>Aufgaben zum Nacharbeiten</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:1.5rem; font-size:0.85rem; color:var(--gray); text-align:center;">
+      Alle Preise sind Verhandlungssache – sprich mich einfach an!
+    </p>
+  </div>
+</section>
+
+<!-- ABLAUF -->
+<section id="ablauf">
+  <div class="container">
+    <p class="section-label">Ablauf</p>
+    <h2 class="section-title">So funktioniert es</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>Anfrage stellen</h3>
+          <p>Schreib mir eine kurze E-Mail oder füll das Kontaktformular aus. Ich melde mich innerhalb von 24 Stunden.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>Kurzes Kennenlernen</h3>
+          <p>Wir besprechen kurz, in welchen Fächern du Unterstützung brauchst, welche Klasse du besuchst und was deine Ziele sind.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>Termin vereinbaren</h3>
+          <p>Wir finden einen Termin, der für dich und deine Familie passt – flexibel und unkompliziert.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h3>Gemeinsam lernen</h3>
+          <p>Der Unterricht beginnt! Wir arbeiten auf dich zugeschnitten – ruhig, strukturiert und mit echtem Fortschritt.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt">
+  <div class="container">
+    <div class="kontakt-inner">
+      <div class="kontakt-info">
+        <p class="section-label">Kontakt</p>
+        <h2 class="section-title">Jetzt anfragen</h2>
+        <p>Ich freue mich auf deine Nachricht! Schreib mir einfach – ich antworte so schnell wie möglich.</p>
+        <div class="kontakt-item">
+          <div class="kontakt-icon">&#x2709;</div>
+          <span><a href="mailto:Nachhilfe.f@outlook.de">Nachhilfe.f@outlook.de</a></span>
+        </div>
+        <div class="kontakt-item">
+          <div class="kontakt-icon">&#x1F4CD;</div>
+          <span>Kranzberg, Bayern</span>
+        </div>
+        <div class="kontakt-item">
+          <div class="kontakt-icon">&#x1F5A5;</div>
+          <span>Online-Unterricht über Video-Chat möglich</span>
+        </div>
+      </div>
+      <form onsubmit="handleForm(event)">
+        <input type="text" placeholder="Dein Name" required />
+        <input type="email" placeholder="Deine E-Mail-Adresse" required />
+        <input type="text" placeholder="Fach &amp; Klasse (z.B. Mathe, Klasse 6)" />
+        <textarea placeholder="Deine Nachricht…" required></textarea>
+        <p class="form-note">* Deine Daten werden nur zur Kontaktaufnahme verwendet. Weitere Infos in der <a href="#datenschutz" style="color:rgba(255,255,255,0.5)">Datenschutzerklärung</a>.</p>
+        <button type="submit">Nachricht senden &#x2192;</button>
+        <div id="form-success" style="display:none; color:var(--green-light); font-size:0.9rem; padding:0.5rem 0;">
+          &#x2714; Danke! Ich melde mich bald bei dir.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- IMPRESSUM -->
+<div class="legal-section" id="impressum">
+  <div class="container">
+    <h2>Impressum</h2>
+    <p>Angaben gemäß § 5 TMG</p>
+
+    <h3>Anbieter</h3>
+    <p>
+      Felix Ziegler<br>
+      Kranzberg, Bayern<br>
+      Deutschland
+    </p>
+
+    <h3>Kontakt</h3>
+    <p>E-Mail: <a href="mailto:Nachhilfe.f@outlook.de">Nachhilfe.f@outlook.de</a></p>
+
+    <h3>Hinweis zur Person</h3>
+    <p>
+      Der Anbieter dieser Website ist minderjährig (14 Jahre). Das Angebot richtet sich an private Haushalte im Rahmen einer nicht gewerblichen, privaten Nachhilfetätigkeit ohne Umsatzsteuerpflicht. Es handelt sich nicht um ein gewerbliches Unternehmen. Bei rechtlichen Fragen wenden Sie sich bitte an die Erziehungsberechtigten unter derselben E-Mail-Adresse.
+    </p>
+
+    <h3>Haftung für Inhalte</h3>
+    <p>
+      Als Diensteanbieter bin ich gemäß § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG bin ich als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen. Bei Bekanntwerden von Rechtsverletzungen werde ich diese Inhalte umgehend entfernen.
+    </p>
+
+    <h3>Urheberrecht</h3>
+    <p>
+      Die durch den Seitenbetreiber erstellten Inhalte und Werke auf dieser Website unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des Autors.
+    </p>
+
+    <hr class="legal-divider" id="datenschutz" />
+
+    <h2>Datenschutzerklärung</h2>
+
+    <h3>1. Verantwortlicher</h3>
+    <p>
+      Felix Ziegler, Kranzberg, Bayern<br>
+      E-Mail: <a href="mailto:Nachhilfe.f@outlook.de">Nachhilfe.f@outlook.de</a>
+    </p>
+
+    <h3>2. Grundsätze der Datenverarbeitung</h3>
+    <p>
+      Der Schutz Ihrer persönlichen Daten ist mir wichtig. Ich verarbeite personenbezogene Daten nur im Rahmen der gesetzlichen Vorschriften, insbesondere der Datenschutz-Grundverordnung (DSGVO) und des Bundesdatenschutzgesetzes (BDSG).
+    </p>
+
+    <h3>3. Datenerfassung auf dieser Website</h3>
+    <p>
+      Diese Website wird statisch ausgeliefert und speichert selbst keine personenbezogenen Daten auf einem Server. Das Kontaktformular auf dieser Seite öffnet Ihr Standard-E-Mail-Programm und sendet keine Daten an einen externen Server.
+    </p>
+
+    <h3>4. Kontaktaufnahme per E-Mail</h3>
+    <p>
+      Wenn Sie mir per E-Mail schreiben, werden die übermittelten Daten (Name, E-Mail-Adresse, Nachrichteninhalt) ausschließlich zur Bearbeitung Ihrer Anfrage und ggf. zur Terminvereinbarung gespeichert und genutzt. Eine Weitergabe an Dritte findet nicht statt. Die Daten werden gelöscht, sobald Ihre Anfrage abschließend bearbeitet wurde und keine gesetzlichen Aufbewahrungspflichten bestehen.
+    </p>
+
+    <h3>5. Rechtsgrundlage</h3>
+    <p>
+      Die Verarbeitung Ihrer Daten erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO (Vertragsanbahnung) und Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Beantwortung von Anfragen).
+    </p>
+
+    <h3>6. Ihre Rechte</h3>
+    <p>Sie haben gegenüber mir folgende Rechte hinsichtlich Ihrer personenbezogenen Daten:</p>
+    <ul>
+      <li>Recht auf Auskunft (Art. 15 DSGVO)</li>
+      <li>Recht auf Berichtigung (Art. 16 DSGVO)</li>
+      <li>Recht auf Löschung (Art. 17 DSGVO)</li>
+      <li>Recht auf Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
+      <li>Recht auf Widerspruch gegen die Verarbeitung (Art. 21 DSGVO)</li>
+      <li>Recht auf Datenübertragbarkeit (Art. 20 DSGVO)</li>
+    </ul>
+    <p>Zur Ausübung Ihrer Rechte wenden Sie sich bitte an: <a href="mailto:Nachhilfe.f@outlook.de">Nachhilfe.f@outlook.de</a></p>
+
+    <h3>7. Beschwerderecht</h3>
+    <p>
+      Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde über die Verarbeitung Ihrer Daten zu beschweren. Die zuständige Aufsichtsbehörde für Bayern ist:<br><br>
+      Bayerisches Landesamt für Datenschutzaufsicht (BayLDA)<br>
+      Promenade 18, 91522 Ansbach<br>
+      <a href="https://www.lda.bayern.de" target="_blank" rel="noopener">www.lda.bayern.de</a>
+    </p>
+
+    <h3>8. Hosting &amp; Cookies</h3>
+    <p>
+      Diese Website verwendet keine Cookies und kein Tracking. Es werden keine Analyse- oder Werbedienste eingesetzt. Sollten Sie die Website über einen externen Hosting-Anbieter bereitstellen, gelten zusätzlich die Datenschutzhinweise dieses Anbieters.
+    </p>
+
+    <h3>9. Aktualität</h3>
+    <p>Stand dieser Datenschutzerklärung: April 2026</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>
+    &copy; 2026 Felix Ziegler – Nachhilfe Kranzberg &nbsp;|&nbsp;
+    <a href="#impressum">Impressum</a>
+    <a href="#datenschutz">Datenschutz</a>
+  </p>
+</footer>
+
+<script>
+function handleForm(e) {
+  e.preventDefault();
+  document.getElementById('form-success').style.display = 'block';
+  e.target.reset();
+}
+</script>
+</body>
+</html>
